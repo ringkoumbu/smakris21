@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Samples - Absensi Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #4F46E5;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #6B7280;
+            margin-bottom: 40px;
+        }
+        
+        .info-box {
+            background: #EEF2FF;
+            border-left: 4px solid #4F46E5;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        
+        .info-box h3 {
+            color: #4F46E5;
+            margin-bottom: 10px;
+        }
+        
+        .info-box ol {
+            margin-left: 20px;
+            color: #374151;
+        }
+        
+        .info-box ol li {
+            margin-bottom: 8px;
+        }
+        
+        .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .qr-card {
+            background: #F9FAFB;
+            border: 2px solid #E5E7EB;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .qr-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #4F46E5;
+        }
+        
+        .qr-card img {
+            width: 200px;
+            height: 200px;
+            border: 3px solid #4F46E5;
+            border-radius: 10px;
+            padding: 10px;
+            background: white;
+            margin-bottom: 15px;
+        }
+        
+        .qr-card h3 {
+            color: #111827;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        
+        .qr-card .nis {
+            color: #6B7280;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .qr-card .class {
+            background: #4F46E5;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .btn-back {
+            display: inline-block;
+            background: linear-gradient(135deg, #4F46E5, #4338CA);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+        
+        .print-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 30px auto;
+            padding: 15px;
+            background: #10B981;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .print-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .btn-back, .print-btn, .info-box {
+                display: none;
+            }
+            
+            .qr-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+            
+            .qr-card {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .qr-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .qr-card img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="btn-back">← Kembali ke Aplikasi</a>
+        
+        <h1>📱 Sample QR Code Siswa</h1>
+        <p class="subtitle">QR Code untuk Testing Sistem Absensi Digital</p>
+        
+        <div class="info-box">
+            <h3>📋 Cara Menggunakan:</h3>
+            <ol>
+                <li>Buka aplikasi utama (index.html) dan login sebagai Admin/Guru</li>
+                <li>Klik menu "Scan Absensi" di sidebar</li>
+                <li>Klik tombol "Buka Kamera Scanner"</li>
+                <li>Arahkan kamera ke salah satu QR Code di bawah ini</li>
+                <li>Sistem akan otomatis memproses absensi siswa</li>
+                <li>Atau: Print halaman ini dan scan QR Code dari kertas</li>
+            </ol>
+        </div>
+        
+        <button class="print-btn" onclick="window.print()">🖨️ Print QR Codes</button>
+        
+        <div class="qr-grid" id="qrGrid">
+            <!-- QR Codes will be generated here -->
+        </div>
+    </div>
+
+    <script>
+        // Sample students data (first 12 students from dummy data)
+        const sampleStudents = [
+            { id: 'S0001', nis: '20240001', name: 'Agus Pratama', class: 'X A' },
+            { id: 'S0002', nis: '20240002', name: 'Budi Santoso', class: 'X A' },
+            { id: 'S0003', nis: '20240003', name: 'Citra Wijaya', class: 'X A' },
+            { id: 'S0031', nis: '20240031', name: 'Dina Kusuma', class: 'X B' },
+            { id: 'S0032', nis: '20240032', name: 'Eko Saputra', class: 'X B' },
+            { id: 'S0033', nis: '20240033', name: 'Fajar Lestari', class: 'X B' },
+            { id: 'S0101', nis: '20240101', name: 'Gita Handoko', class: 'XI A' },
+            { id: 'S0102', nis: '20240102', name: 'Hadi Permata', class: 'XI A' },
+            { id: 'S0103', nis: '20240103', name: 'Indah Nugraha', class: 'XI A' },
+            { id: 'S0201', nis: '20240201', name: 'Joko Cahaya', class: 'XII A' },
+            { id: 'S0202', nis: '20240202', name: 'Kartika Wijaya', class: 'XII A' },
+            { id: 'S0203', nis: '20240203', name: 'Lina Pratama', class: 'XII A' }
+        ];
+        
+        // Function to generate QR code data
+        function generateQRData(studentId) {
+            return `STUDENT:${studentId}:${Date.now()}`;
+        }
+        
+        // Generate QR codes
+        const qrGrid = document.getElementById('qrGrid');
+        
+        sampleStudents.forEach(student => {
+            const qrData = generateQRData(student.id);
+            const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrData)}`;
+            
+            const qrCard = document.createElement('div');
+            qrCard.className = 'qr-card';
+            qrCard.innerHTML = `
+                <img src="${qrImageUrl}" alt="QR Code ${student.name}">
+                <h3>${student.name}</h3>
+                <p class="nis">NIS: ${student.nis}</p>
+                <p class="class">${student.class}</p>
+            `;
+            
+            qrGrid.appendChild(qrCard);
+        });
+        
+        console.log('Sample QR Codes generated!');
+        console.log('Total QR Codes:', sampleStudents.length);
+    </script>
+</body>
+</html>

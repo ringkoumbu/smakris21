@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Penggunaan - Absensi Digital SMA Kristen Waibakul</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #4F46E5;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 36px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #6B7280;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .btn {
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: block;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4F46E5, #4338CA);
+            color: white;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+        }
+        .btn-info {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            color: white;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            color: #4F46E5;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #4F46E5;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: #F9FAFB;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #E5E7EB;
+        }
+        .feature-card h3 {
+            color: #4F46E5;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .account-box {
+            background: #EEF2FF;
+            border-left: 4px solid #4F46E5;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .account-box strong {
+            color: #4F46E5;
+        }
+        .step {
+            background: #F3F4F6;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #10B981;
+        }
+        .step-number {
+            display: inline-block;
+            background: #10B981;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+        .warning {
+            background: #FEF3C7;
+            border-left: 4px solid #F59E0B;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .success {
+            background: #D1FAE5;
+            border-left: 4px solid #10B981;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        ul {
+            margin-left: 30px;
+            color: #374151;
+        }
+        ul li {
+            margin: 8px 0;
+        }
+        code {
+            background: #F3F4F6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #DC2626;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Panduan Penggunaan</h1>
+        <p class="subtitle">Sistem Absensi Digital SMA Kristen Waibakul</p>
+        
+        <div class="action-buttons">
+            <a href="index.html" class="btn btn-primary">🚀 Buka Aplikasi</a>
+            <a href="qr-samples.html" class="btn btn-success">📱 Lihat Sample QR Code</a>
+            <a href="README.md" class="btn btn-info" download>📖 Download Dokumentasi</a>
+        </div>
+        
+        <div class="section">
+            <h2>✨ Fitur Utama</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>📱 QR Code Absensi</h3>
+                    <p>Scan QR Code dengan webcam atau smartphone untuk absensi otomatis</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Dashboard Real-time</h3>
+                    <p>Monitoring kehadiran dengan grafik dan statistik langsung</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📝 Jurnal Mengajar</h3>
+                    <p>Buat jurnal terintegrasi dengan data kehadiran siswa</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📈 Laporan Otomatis</h3>
+                    <p>Export laporan harian, mingguan, bulanan ke CSV/Excel</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🔐 Akun Demo</h2>
+            <p>Gunakan akun berikut untuk login dan mencoba aplikasi:</p>
+            
+            <div class="account-box">
+                <strong>👨‍💼 Administrator</strong><br>
+                Username: <code>admin</code> | Password: <code>admin123</code><br>
+                <small>Akses penuh ke semua fitur sistem</small>
+            </div>
+            
+            <div class="account-box">
+                <strong>👨‍🏫 Kepala Sekolah</strong><br>
+                Username: <code>kepsek</code> | Password: <code>kepsek123</code><br>
+                <small>Monitoring dan laporan lengkap</small>
+            </div>
+            
+            <div class="account-box">
+                <strong>👩‍🏫 Guru</strong><br>
+                Username: <code>guru1</code> | Password: <code>guru123</code><br>
+                <small>Scan absensi dan buat jurnal mengajar</small>
+            </div>
+            
+            <div class="account-box">
+                <strong>👨‍🏫 Wali Kelas</strong><br>
+                Username: <code>wali1</code> | Password: <code>wali123</code><br>
+                <small>Fitur guru + monitoring kelas wali</small>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🚀 Cara Memulai (Quick Start)</h2>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Buka Aplikasi</strong><br>
+                Klik tombol "Buka Aplikasi" di atas atau buka file <code>index.html</code> di browser
+            </div>
+            
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Login</strong><br>
+                Gunakan salah satu akun demo di atas (recommended: <code>admin/admin123</code> untuk testing lengkap)
+            </div>
+            
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Explore Dashboard</strong><br>
+                Lihat statistik kehadiran real-time dan grafik 7 hari terakhir
+            </div>
+            
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Test QR Scanner</strong><br>
+                <ul>
+                    <li>Klik menu "Scan Absensi"</li>
+                    <li>Klik "Buka Kamera Scanner"</li>
+                    <li>Izinkan akses kamera</li>
+                    <li>Scan QR Code dari halaman Sample QR Code</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">5</span>
+                <strong>Coba Fitur Lainnya</strong><br>
+                Explore menu Data Siswa, Jurnal Mengajar, Laporan, dan Pengaturan
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📱 Cara Scan QR Code</h2>
+            
+            <div class="warning">
+                <strong>⚠️ Penting:</strong> Browser harus mendapat izin akses kamera. Gunakan HTTPS jika deploy ke server.
+            </div>
+            
+            <p><strong>Metode 1: Dari Komputer</strong></p>
+            <ol>
+                <li>Buka aplikasi di komputer/laptop</li>
+                <li>Buka halaman "Sample QR Code" di HP atau print QR Code</li>
+                <li>Gunakan webcam laptop untuk scan QR dari HP/kertas</li>
+            </ol>
+            
+            <p><strong>Metode 2: Dari HP</strong></p>
+            <ol>
+                <li>Buka aplikasi di HP pertama</li>
+                <li>Buka Sample QR Code di HP kedua atau print QR Code</li>
+                <li>Scan menggunakan kamera HP</li>
+            </ol>
+        </div>
+        
+        <div class="section">
+            <h2>⚙️ Pengaturan Sistem</h2>
+            
+            <p><strong>Jam Operasional Sekolah (Default):</strong></p>
+            <ul>
+                <li>Jam Masuk: <strong>07:15</strong></li>
+                <li>Jam Pulang: <strong>14:30</strong></li>
+                <li>Dapat diubah melalui menu Pengaturan (khusus Admin)</li>
+            </ul>
+            
+            <p><strong>Status Kehadiran:</strong></p>
+            <ul>
+                <li><strong>Hadir:</strong> Check-in antara 07:15 - 07:45</li>
+                <li><strong>Terlambat:</strong> Check-in setelah 07:45</li>
+                <li><strong>Alpa:</strong> Tidak ada data check-in</li>
+            </ul>
+            
+            <p><strong>Upload Logo Sekolah:</strong></p>
+            <ol>
+                <li>Login sebagai Admin</li>
+                <li>Masuk menu "Pengaturan"</li>
+                <li>Upload logo baru (otomatis jadi favicon)</li>
+                <li>Logo akan muncul di login page dan sidebar</li>
+            </ol>
+        </div>
+        
+        <div class="section">
+            <h2>📊 Data Dummy</h2>
+            <p>Aplikasi sudah dilengkapi dengan data dummy untuk testing:</p>
+            <ul>
+                <li>📚 <strong>34 Kelas:</strong> X A-K (11 kelas), XI A-L (12 kelas), XII A-L (12 kelas)</li>
+                <li>👨‍🎓 <strong>~900+ Siswa:</strong> 30-36 siswa per kelas</li>
+                <li>👩‍🏫 <strong>5 Guru:</strong> Dengan spesialisasi mata pelajaran berbeda</li>
+                <li>📖 <strong>14 Mata Pelajaran:</strong> Matematika, Bahasa Indonesia, dll</li>
+                <li>👤 <strong>5 Akun User:</strong> Dengan role berbeda (Admin, Kepsek, Guru, Wali)</li>
+            </ul>
+            
+            <div class="success">
+                <strong>✅ Data Permanen:</strong> Semua data disimpan di LocalStorage browser dan tidak akan hilang saat browser ditutup (kecuali clear browser data/cookies)
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🎯 Tips & Trik</h2>
+            <ul>
+                <li>📱 <strong>Responsive:</strong> Aplikasi dapat dibuka di desktop, tablet, dan smartphone</li>
+                <li>🔄 <strong>Real-time Sync:</strong> Jurnal guru otomatis menampilkan siswa yang sudah scan</li>
+                <li>📈 <strong>Export Data:</strong> Gunakan fitur Export di setiap tabel untuk download CSV</li>
+                <li>🖨️ <strong>Print QR:</strong> Print halaman Sample QR Code untuk testing offline</li>
+                <li>🎨 <strong>Tambah Kelas:</strong> Klik "Tambah Kelas" di menu Data Kelas untuk menambah kelas baru</li>
+                <li>🗑️ <strong>Reset Data:</strong> Menu Pengaturan > Reset Semua Data (jika ingin mulai dari awal)</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>❓ Troubleshooting</h2>
+            
+            <p><strong>🔴 Kamera tidak berfungsi?</strong></p>
+            <ul>
+                <li>Pastikan browser mendapat izin akses kamera</li>
+                <li>Gunakan HTTPS jika deploy ke server</li>
+                <li>Coba browser lain (Chrome recommended)</li>
+                <li>Pastikan tidak ada aplikasi lain yang menggunakan kamera</li>
+            </ul>
+            
+            <p><strong>🔴 Data hilang setelah browser ditutup?</strong></p>
+            <ul>
+                <li>Jangan gunakan mode incognito/private</li>
+                <li>Jangan clear browser data/cookies</li>
+                <li>Pastikan LocalStorage enabled di browser</li>
+            </ul>
+            
+            <p><strong>🔴 QR Code tidak terbaca?</strong></p>
+            <ul>
+                <li>Pastikan pencahayaan cukup</li>
+                <li>QR Code tidak blur atau rusak</li>
+                <li>Jarak kamera 10-30cm dari QR Code</li>
+                <li>Pegang HP/kertas dengan stabil</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>🛠️ Teknologi yang Digunakan</h2>
+            <ul>
+                <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript (Vanilla)</li>
+                <li><strong>Charts:</strong> Chart.js untuk visualisasi data</li>
+                <li><strong>QR Scanner:</strong> Html5-QRCode library</li>
+                <li><strong>Icons:</strong> Font Awesome 6</li>
+                <li><strong>Typography:</strong> Google Fonts (Inter)</li>
+                <li><strong>Storage:</strong> LocalStorage untuk penyimpanan permanen</li>
+            </ul>
+        </div>
+        
+        <div class="success" style="text-align: center; margin-top: 40px;">
+            <h3>🎉 Selamat Menggunakan Sistem Absensi Digital!</h3>
+            <p>Untuk pertanyaan lebih lanjut, baca file README.md atau hubungi administrator</p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px; color: #6B7280;">
+            <p><strong>Version 1.0.0</strong> | Built for SMA Kristen Waibakul | 2026</p>
+        </div>
+    </div>
+</body>
+</html>

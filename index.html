@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Absensi Digital - SMA Kristen Waibakul</title>
+    <link id="favicon" rel="icon" type="image/png" href="">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Html5-QRCode -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    
+    <!-- External Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loader"></div>
+            <p class="loading-text">Memuat Sistem...</p>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="school-logo-container">
+                    <img id="loginSchoolLogo" src="" alt="Logo Sekolah" class="school-logo">
+                </div>
+                <h1 class="login-title">Sistem Absensi Digital</h1>
+                <h2 class="school-name">SMA Kristen Waibakul</h2>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username"><i class="fas fa-user"></i> Username</label>
+                        <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="role"><i class="fas fa-user-tag"></i> Role</label>
+                        <select id="role" name="role" required>
+                            <option value="">Pilih Role</option>
+                            <option value="admin">Admin</option>
+                            <option value="kepsek">Kepala Sekolah</option>
+                            <option value="guru">Guru</option>
+                            <option value="wali">Wali Kelas</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                
+                <div class="login-info">
+                    <p><strong>Demo Accounts:</strong></p>
+                    <small>Admin: admin/admin123 | Guru: guru1/guru123</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="appContainer" class="app-container hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <img id="sidebarLogo" src="" alt="Logo" class="sidebar-logo">
+                <h3 class="sidebar-title">Absensi Digital</h3>
+                <button id="sidebarToggle" class="sidebar-toggle">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav" id="sidebarNav">
+                <!-- Dynamic menu will be inserted here -->
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img id="userAvatar" src="" alt="Avatar" class="user-avatar">
+                    <div class="user-details">
+                        <p class="user-name" id="userName">User Name</p>
+                        <p class="user-role" id="userRole">Role</p>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <button id="menuToggle" class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="topbar-content">
+                    <div class="greeting" id="greetingMessage">
+                        <h2>Selamat Pagi! ☀️</h2>
+                    </div>
+                    
+                    <div class="topbar-actions">
+                        <button class="btn-icon notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                        <div class="current-time" id="currentTime"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div id="contentArea" class="content-area">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Scanner Modal -->
+    <div id="scannerModal" class="modal hidden">
+        <div class="modal-content scanner-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-qrcode"></i> Scan QR Code Absensi</h3>
+                <button class="modal-close" onclick="closeScannerModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="qr-reader" class="qr-reader"></div>
+                <div id="scanResult" class="scan-result hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/storage.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/dashboard.js"></script>
+    <script src="scripts/attendance.js"></script>
+    <script src="scripts/students.js"></script>
+    <script src="scripts/teachers.js"></script>
+    <script src="scripts/classes.js"></script>
+    <script src="scripts/subjects.js"></script>
+    <script src="scripts/schedules.js"></script>
+    <script src="scripts/users.js"></script>
+    <script src="scripts/journal.js"></script>
+    <script src="scripts/reports.js"></script>
+    <script src="scripts/settings.js"></script>
+    <script src="scripts/scanner.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
